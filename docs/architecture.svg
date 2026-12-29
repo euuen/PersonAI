@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 884" width="1120" height="884" role="img" aria-labelledby="title desc">
+  <title id="title">PersonAI 文件依赖图</title>
+  <desc id="desc">从 MainActivity 进入聊天或设置。聊天页调用 Markdown 渲染器和聊天 ViewModel。聊天仓库使用数据库、附件、网络与设置。两个页面通过同一份 DataStore 设置关联。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#54647f"/></marker>
+    <style>
+      text{font:16px 'Segoe UI','Microsoft YaHei',sans-serif;fill:#435470;text-anchor:middle}
+      .name{font-size:19px;font-weight:600;fill:#172844}.heading{font-size:29px;font-weight:700;text-anchor:start;fill:#172844}
+      .ui{fill:#eeeaff;stroke:#a99bde}.data{fill:#e3f5f0;stroke:#77b8a6}.render{fill:#fff1dc;stroke:#e5b260}.storage{fill:#e6f0ff;stroke:#8fadd8}
+      .edges path{fill:none;stroke:#54647f;stroke-width:2;marker-end:url(#arrow)}.state{stroke-dasharray:6 5}
+    </style>
+  </defs>
+  <rect width="1120" height="884" rx="20" fill="#f8fafc"/>
+  <text class="heading" x="36" y="48">PersonAI  /  文件依赖图</text>
+  <text x="905" y="44">实线：调用或使用　 虚线：状态回传</text>
+  <g class="edges">
+    <path d="M425 115H311"/><path d="M495 152V213"/><path d="M695 115H920V213"/>
+    <path d="M360 251H311"/><path d="M170 288V348"/><path d="M170 423V482"/>
+    <path d="M455 288V348"/><path class="state" d="M555 348V288"/>
+    <path d="M870 288V348"/><path class="state" d="M970 348V288"/>
+    <path d="M495 423V482"/><path d="M920 423V482"/><path d="M630 520H770"/>
+    <path d="M435 557V640"/><path d="M555 557V595H712V640"/><path d="M955 557V640"/>
+    <path d="M360 520H337V620H170V640"/>
+  </g>
+  <g class="ui">
+    <rect x="30" y="78" width="281" height="74" rx="12"/><rect x="425" y="78" width="270" height="74" rx="12"/>
+    <rect x="360" y="213" width="270" height="75" rx="12"/><rect x="770" y="213" width="300" height="75" rx="12"/>
+    <rect x="360" y="348" width="270" height="75" rx="12"/><rect x="770" y="348" width="300" height="75" rx="12"/>
+  </g>
+  <text class="name" x="170" y="109">Theme.kt</text><text x="170" y="135">Color.kt · Type.kt</text>
+  <text class="name" x="560" y="109">MainActivity.kt</text><text x="560" y="135">入口 · 切换页面</text>
+  <text class="name" x="495" y="245">ChatScreen.kt</text><text x="495" y="271">消息 · 抽屉 · 输入框</text>
+  <text class="name" x="920" y="245">SettingsScreen.kt</text><text x="920" y="271">服务商 · 模型 · 密钥</text>
+  <text x="416" y="324">操作</text><text x="605" y="324">状态</text><text x="830" y="324">操作</text><text x="1010" y="324">状态</text>
+  <text class="name" x="495" y="380">ChatViewModel.kt</text><text x="495" y="406">协调发送 · 累积流式回复</text>
+  <text class="name" x="920" y="380">SettingsViewModel.kt</text><text x="920" y="406">编辑与保存配置</text>
+  <g class="render">
+    <rect x="30" y="213" width="281" height="75" rx="12"/><rect x="30" y="348" width="281" height="75" rx="12"/><rect x="30" y="482" width="281" height="75" rx="12"/>
+  </g>
+  <text class="name" x="170" y="245">MarkdownText.kt</text><text x="170" y="271">排版 · 代码高亮 · 公式显示</text>
+  <text class="name" x="170" y="380">MarkdownCache.kt</text><text x="170" y="406">解析文档 · 绘制公式位图</text>
+  <text class="name" x="170" y="514">MathPreprocessor.kt</text><text x="170" y="540">提取公式 · 跳过代码</text>
+  <g class="data">
+    <rect x="360" y="482" width="270" height="75" rx="12"/><rect x="770" y="482" width="300" height="75" rx="12"/>
+  </g>
+  <text class="name" x="495" y="514">ChatRepository.kt</text><text x="495" y="540">会话读写 · 组装模型上下文</text>
+  <text x="700" y="508">读取配置</text>
+  <text class="name" x="920" y="514">SettingsRepository.kt</text><text x="920" y="540">服务商预设 · 配置读写</text>
+  <g class="storage">
+    <rect x="30" y="640" width="281" height="115" rx="12"/><rect x="332" y="640" width="225" height="115" rx="12"/>
+    <rect x="578" y="640" width="241" height="115" rx="12"/><rect x="840" y="640" width="230" height="115" rx="12"/>
+  </g>
+  <text class="name" x="170" y="674">AttachmentStore.kt</text><text x="170" y="705">导入 · 编码 · 清理</text><text x="170" y="733">files/attachments/</text>
+  <text class="name" x="445" y="674">三个 DAO</text><text x="445" y="705">Room · 三张表</text><text x="445" y="733">personai.db</text>
+  <text class="name" x="698" y="674">ChatApiClient.kt</text><text x="698" y="705">OkHttp · SSE</text><text x="698" y="733">模型服务商</text>
+  <text class="name" x="955" y="674">DataStore</text><text x="955" y="705">本地配置文件</text><text x="955" y="733">settings.preferences_pb</text>
+  <text x="560" y="805">装配关系：ChatViewModel 从 AppDatabase.kt 获取三个 DAO，连同附件、网络和设置对象传给 ChatRepository。</text>
+  <text x="560" y="842">紫色：页面与状态　　橙色：内容渲染　　绿色：数据仓库　　蓝色：存储与网络</text>
+</svg>

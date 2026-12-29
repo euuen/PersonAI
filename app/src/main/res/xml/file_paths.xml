@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="video_capture" path="video_capture/" />
+    <files-path
+        name="attachments"
+        path="attachments/" />
+</paths>
